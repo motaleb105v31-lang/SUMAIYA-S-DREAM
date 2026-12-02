@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b1a2c">
+<title>SUMAYA'S DREAM | Women's Fashion</title>
+<style>
+:root{--ink:#2b1a2c;--pink:#d85b8b;--bg:#fff9f6;--muted:#786b77;--line:#eee3e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{background:var(--ink);color:white;text-align:center;padding:9px;font-size:13px}
+header{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:3}
+.nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand{font: bold 25px Georgia,serif;letter-spacing:1px}.brand span{color:var(--pink)}
+.nav button,.primary{border:0;background:var(--ink);color:white;border-radius:25px;padding:11px 17px}
+.hero{background:linear-gradient(120deg,#f9e5ec,#fff8f0);padding:58px 18px}
+.hero-in{max-width:1100px;margin:auto}.eyebrow{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:2px}
+h1{font:clamp(40px,7vw,66px)/1.05 Georgia,serif;margin:14px 0}.hero p{color:#665965;line-height:1.8}
+.primary{background:var(--pink);margin-top:12px}
+main{max-width:1100px;margin:auto;padding:42px 18px}.head{margin-bottom:22px}h2{font:34px Georgia,serif;margin:0 0 7px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden}.photo{height:230px;background:#f6e9ed;display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:cover}.photo .empty{font-size:65px;color:#b78a9e}
+.info{padding:15px}.info h3{margin:0 0 6px}.price{font-weight:800;font-size:19px;margin:12px 0}.add{width:100%;border:1px solid var(--pink);color:var(--pink);background:white;border-radius:24px;padding:10px;font-weight:700}.add:hover{background:var(--pink);color:white}
+.strip{background:var(--bg);padding:23px;text-align:center;border-block:1px solid var(--line);line-height:1.8}
+footer{background:var(--ink);color:white;text-align:center;padding:28px 15px}footer small{color:#d8cbd5}
+.modal{display:none;position:fixed;inset:0;background:#170d18a8;z-index:10;overflow:auto;padding:14px}.modal.show{display:grid;place-items:center}.dialog{background:white;border-radius:18px;padding:21px;width:min(650px,100%);max-height:94vh;overflow:auto}
+.dialogtop{display:flex;justify-content:space-between;align-items:center}.close{border:0;border-radius:50%;width:34px;height:34px}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{padding:11px;border:1px solid #e5dbe1;border-radius:9px;width:100%}.field textarea{min-height:75px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.qty button{border:1px solid var(--line);background:white;border-radius:6px}
+.total{display:flex;justify-content:space-between;padding:7px 0}.grand{border-top:1px solid var(--line);font-weight:800;font-size:18px}
+.submit{width:100%;background:#168650;color:white;border:0;border-radius:10px;padding:13px;font-weight:800;margin-top:10px}
+.adminlink{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:20px;padding:7px 12px;font-size:12px;margin-top:12px}
+.adminpanel{display:none;background:#fff8fb;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:25px}.adminpanel.show{display:block}
+.adminrow{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.adminrow button{margin:5px 4px 0 0}
+.btn{border:0;background:var(--ink);color:white;padding:8px 12px;border-radius:8px}.btn.pink{background:var(--pink)}.btn.red{background:#a33}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.photo{height:165px}.info{padding:11px}.info h3{font-size:15px}.hero{padding:43px 18px}main{padding:34px 13px}}
+@media(max-width:400px){.grid{grid-template-columns:1fr 1fr}.photo{height:140px}.brand{font-size:21px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="top">সারা বাংলাদেশে ডেলিভারি চার্জ মাত্র ৳১৩০</div>
+<header><div class="nav"><div class="brand">SUMAYA'S <span>DREAM</span></div><button onclick="showCart()">কার্ট (<span id="cartCount">0</span>)</button></div></header>
+<section class="hero"><div class="hero-in"><div class="eyebrow">WOMEN'S FASHION COLLECTION</div><h1>Everyday Style,<br>Elevated.</h1><p>আপনার প্রতিদিনের স্টাইলে যোগ করুন নতুন মাত্রা। পছন্দের পণ্য বেছে নিয়ে সহজেই অর্ডার করুন।</p><button class="primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">কালেকশন দেখুন</button></div></section>
+<main>
+<div class="adminpanel" id="adminPanel">
+ <div class="dialogtop"><h2 style="font-size:25px">Admin Dashboard</h2><button class="btn" onclick="logout()">লগআউট</button></div>
+ <p class="muted">নতুন পণ্য যোগ করুন</p>
+ <form id="productForm">
+  <div class="field"><label>পণ্যের নাম *</label><input id="pName" required maxlength="100"></div>
+  <div class="field"><label>বর্ণনা</label><input id="pDesc" maxlength="250"></div>
+  <div class="field"><label>দাম (টাকা) *</label><input id="pPrice" type="number" min="1" required></div>
+  <div class="field"><label>পণ্যের ছবি</label><input id="pImage" type="file" accept="image/*"></div>
+  <button class="btn pink" type="submit">পণ্য যোগ করুন</button>
+ </form>
+ <h3>আপনার পণ্যসমূহ</h3><div id="adminProducts"><p class="muted">পণ্য লোড হচ্ছে…</p></div><h3>অর্ডার ম্যানেজমেন্ট</h3><div id="orders"><p class="muted">অর্ডার লোড হচ্ছে…</p></div>
+</div>
+<div class="head" id="products"><div class="eyebrow">SHOP THE LOOK</div><h2>স্টাইলিশ কালেকশন</h2><div class="muted">পছন্দের পণ্য কার্টে যোগ করে অর্ডার করুন</div></div>
+<div class="grid" id="productGrid"><p class="muted">পণ্য লোড হচ্ছে…</p></div>
+</main>
+<div class="strip">🚚 <b>সারা বাংলাদেশে ডেলিভারি</b> · ফ্ল্যাট চার্জ ৳১৩০<br>📦 অর্ডার করতে নাম, মোবাইল নম্বর ও সম্পূর্ণ ঠিকানা দিন</div>
+<footer><div class="brand">SUMAYA'S <span>DREAM</span></div><small>Style that feels like you · © <span id="year"></span></small><br><button class="adminlink" onclick="openAdmin()">Admin Login</button></footer>
+
+<div class="modal" id="cartModal"><div class="dialog">
+ <div class="dialogtop"><h2 style="font-size:27px">আপনার অর্ডার</h2><button class="close" onclick="hideCart()">×</button></div>
+ <div id="cartLines"></div><div class="total"><span>পণ্যের মূল্য</span><b id="subTotal">৳০</b></div><div class="total"><span>ডেলিভারি</span><b>৳১৩০</b></div><div class="total grand"><span>সর্বমোট</span><b id="grandTotal">৳১৩০</b></div>
+ <form id="orderForm">
+ <div class="field"><label>আপনার নাম *</label><input id="cName" required maxlength="80" placeholder="সম্পূর্ণ নাম"></div>
+ <div class="field"><label>মোবাইল নম্বর *</label><input id="cPhone" required inputmode="numeric" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"></div>
+ <div class="field"><label>সম্পূর্ণ ঠিকানা *</label><textarea id="cAddress" required maxlength="400" placeholder="বাড়ি/রোড, এলাকা, থানা, জেলা"></textarea></div>
+ <div class="field"><label>অতিরিক্ত তথ্য (ঐচ্ছিক)</label><input id="cNote" maxlength="250"></div>
+ <p class="notice">অর্ডার জমা হলে আপনার অর্ডারের তথ্য দোকানের ড্যাশবোর্ডে সংরক্ষিত হবে।</p>
+ <button class="submit" type="submit">অর্ডার কনফার্ম করুন</button></form>
+</div></div>
+<div class="modal" id="adminModal"><div class="dialog">
+ <div class="dialogtop"><h2 style="font-size:27px">Admin Login</h2><button class="close" onclick="closeAdmin()">×</button></div>
+ <form id="loginForm"><div class="field"><label>Admin Email</label><input id="adminEmail" type="email" required></div><div class="field"><label>Password</label><input id="adminPassword" type="password" required></div><button class="submit">লগইন</button></form>
+ <p class="notice">প্রথমে Supabase-এ আপনার admin account তৈরি ও অনুমোদন করতে হবে। নির্দেশিকা README ফাইলে আছে।</p>
+</div></div>
+<script>
+const DELIVERY=130;
+let db=null, products=[], cart={};
+const money=n=>'৳'+Number(n).toLocaleString('bn-BD');
+const ready=()=>window.SUPABASE_URL&&window.SUPABASE_ANON_KEY&&!window.SUPABASE_URL.includes('YOUR_');
+if(ready()&&window.supabase) db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function msg(s){alert(s)}
+async function loadProducts(){
+ if(!db){document.getElementById('productGrid').innerHTML='<p>সাইট সেটআপ বাকি। config.js-এ Supabase তথ্য বসান।</p>';return}
+ const {data,error}=await db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+ if(error){document.getElementById('productGrid').textContent='পণ্য লোড করা যায়নি: '+error.message;return}
+ products=data||[];renderProducts();
+}
+function renderProducts(){
+ const g=document.getElementById('productGrid');
+ if(!products.length){g.innerHTML='<p class="muted">এখনো কোনো পণ্য যোগ করা হয়নি। Admin Dashboard থেকে পণ্য যোগ করুন।</p>';return}
+ g.innerHTML=products.map(p=>`<article class="card"><div class="photo">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`:'<div class="empty">👖</div>'}</div><div class="info"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.description||'')}</div><div class="price">${money(p.price)}</div><button class="add" onclick="addCart('${p.id}')">কার্টে যোগ করুন</button></div></article>`).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addCart(id){cart[id]=(cart[id]||0)+1;renderCart();showCart()}
+function renderCart(){
+ const entries=products.filter(p=>cart[p.id]);document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+ document.getElementById('cartLines').innerHTML=entries.length?entries.map(p=>`<div class="line"><span><b>${esc(p.name)}</b><br>${money(p.price)} × ${cart[p.id]}</span><span class="qty"><button onclick="qty('${p.id}',-1)">−</button> ${cart[p.id]} <button onclick="qty('${p.id}',1)">+</button></span></div>`).join(''):'<p class="muted">কার্ট খালি।</p>';
+ const sub=entries.reduce((s,p)=>s+p.price*cart[p.id],0);document.getElementById('subTotal').textContent=money(sub);document.getElementById('grandTotal').textContent=money(sub+(entries.length?DELIVERY:0));
+}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function showCart(){document.getElementById('cartModal').classList.add('show');renderCart()}
+function hideCart(){document.getElementById('cartModal').classList.remove('show')}
+function openAdmin(){document.getElementById('adminModal').classList.add('show')}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
+document.getElementById('orderForm').onsubmit=async e=>{
+ e.preventDefault();if(!db)return msg('সাইট সেটআপ সম্পূর্ণ হয়নি।');
+ const lines=products.filter(p=>cart[p.id]);if(!lines.length)return msg('কার্টে পণ্য যোগ করুন।');
+ const sub=lines.reduce((s,p)=>s+p.price*cart[p.id],0);
+ const payload={customer_name:document.getElementById('cName').value.trim(),phone:document.getElementById('cPhone').value.trim(),address:document.getElementById('cAddress').value.trim(),note:document.getElementById('cNote').value.trim(),items:lines.map(p=>({product_id:p.id,name:p.name,price:p.price,quantity:cart[p.id]})),subtotal:sub,delivery_charge:DELIVERY,total:sub+DELIVERY,status:'pending'};
+ const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='পাঠানো হচ্ছে…';
+ const {error}=await db.from('orders').insert(payload);btn.disabled=false;btn.textContent='অর্ডার কনফার্ম করুন';
+ if(error)return msg('অর্ডার জমা হয়নি: '+error.message);
+ cart={};renderCart();e.target.reset();hideCart();msg('ধন্যবাদ! আপনার অর্ডার গ্রহণ করা হয়েছে।');
+};
+document.getElementById('loginForm').onsubmit=async e=>{
+ e.preventDefault();if(!db)return msg('আগে Supabase সেটআপ করুন।');
+ const {error}=await db.auth.signInWithPassword({email:document.getElementById('adminEmail').value,password:document.getElementById('adminPassword').value});
+ if(error)return msg('লগইন হয়নি: '+error.message);closeAdmin();await checkAdmin();
+};
+async function checkAdmin(){
+ if(!db)return;const {data:{user}}=await db.auth.getUser();if(!user)return;
+ const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(error||!data){await db.auth.signOut();return msg('এই অ্যাকাউন্টের Admin অনুমতি নেই।')}
+ document.getElementById('adminPanel').classList.add('show');loadOrders();loadAdminProducts();
+}
+async function logout(){await db.auth.signOut();document.getElementById('adminPanel').classList.remove('show')}
+document.getElementById('productForm').onsubmit=async e=>{
+ e.preventDefault();const name=document.getElementById('pName').value.trim(),description=document.getElementById('pDesc').value.trim(),price=Number(document.getElementById('pPrice').value),file=document.getElementById('pImage').files[0];let image_url=null;
+ if(file){if(!file.type.startsWith('image/'))return msg('ছবির ফাইল নির্বাচন করুন।');const ext=(file.name.split('.').pop()||'jpg').toLowerCase(),path=crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from('product-images').upload(path,file,{upsert:false});if(error)return msg('ছবি আপলোড হয়নি: '+error.message);image_url=db.storage.from('product-images').getPublicUrl(path).data.publicUrl}
+ const {error}=await db.from('products').insert({name,description,price,image_url,is_active:true});if(error)return msg('পণ্য যোগ হয়নি: '+error.message);
+ e.target.reset();await loadProducts();await loadAdminProducts();msg('পণ্য যোগ হয়েছে।');
+};
+
+async function loadAdminProducts(){
+ const box=document.getElementById('adminProducts');
+ const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+ if(error){box.textContent='পণ্য লোড হয়নি: '+error.message;return}
+ box.innerHTML=data.length?data.map(p=>`<div class="adminrow"><b>${esc(p.name)}</b> · ${money(p.price)} · ${p.is_active?'সক্রিয়':'লুকানো'}<br><button class="btn" onclick="editProduct('${p.id}')">নাম/দাম সম্পাদনা</button><button class="btn red" onclick="hideProduct('${p.id}')">ওয়েবসাইট থেকে সরান</button></div>`).join(''):'<p class="muted">এখনো পণ্য যোগ করা হয়নি।</p>';
+}
+async function editProduct(id){
+ const p=products.find(x=>x.id===id) || (await db.from('products').select('*').eq('id',id).single()).data;
+ if(!p)return msg('পণ্য পাওয়া যায়নি।');
+ const name=prompt('পণ্যের নাম',p.name);if(name===null)return;
+ const price=prompt('নতুন দাম (টাকা)',p.price);if(price===null)return;
+ const description=prompt('বর্ণনা',p.description||'');if(description===null)return;
+ if(!name.trim()||!Number.isInteger(Number(price))||Number(price)<1)return msg('নাম ও সঠিক দাম দিন।');
+ const {error}=await db.from('products').update({name:name.trim(),price:Number(price),description}).eq('id',id);
+ if(error)return msg('পরিবর্তন হয়নি: '+error.message);
+ await loadProducts();await loadAdminProducts();msg('পণ্য আপডেট হয়েছে।');
+}
+async function hideProduct(id){
+ if(!confirm('পণ্যটি কাস্টমার ওয়েবসাইট থেকে সরাবেন?'))return;
+ const {error}=await db.from('products').update({is_active:false}).eq('id',id);
+ if(error)return msg('পণ্য সরানো যায়নি: '+error.message);
+ await loadProducts();await loadAdminProducts();msg('পণ্যটি ওয়েবসাইট থেকে সরানো হয়েছে।');
+}
+
+async function loadOrders(){
+ const box=document.getElementById('orders');const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){box.textContent='অর্ডার লোড হয়নি: '+error.message;return}
+ box.innerHTML=data.length?data.map(o=>`<div class="adminrow"><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br><span class="muted">${esc(o.address)}</span><br>${(o.items||[]).map(i=>esc(i.name)+' × '+i.quantity).join(', ')}<br><b>${money(o.total)}</b> · স্ট্যাটাস: <b>${esc(o.status)}</b><br><select id="status-${o.id}"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select> <button class="btn" onclick="saveStatus('${o.id}')">আপডেট</button></div>`).join(''):'<p class="muted">এখনো কোনো অর্ডার নেই।</p>';
+ data.forEach(o=>{const el=document.getElementById('status-'+o.id);if(el)el.value=o.status});
+}
+async function saveStatus(id){const status=document.getElementById('status-'+id).value;const {error}=await db.from('orders').update({status}).eq('id',id);if(error)return msg('আপডেট হয়নি: '+error.message);msg('অর্ডারের স্ট্যাটাস আপডেট হয়েছে।');loadOrders()}
+document.getElementById('year').textContent=new Date().getFullYear();
+loadProducts();checkAdmin();
+</script>
+</body></html>
